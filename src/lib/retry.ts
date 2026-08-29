@@ -18,7 +18,11 @@ const LEVEL_RANK: Record<LogLevel, number> = {
 };
 
 function envLogLevel(): LogLevel {
-  const raw = (process.env['LOG_LEVEL'] ?? 'warn').toLowerCase();
+  // Prefixed name is the documented one and matches the rest of the server's
+  // config; bare LOG_LEVEL stays honoured so existing setups keep working.
+  const raw = (
+    process.env['ARMORYWORKS_DRIVE_MCP_LOG_LEVEL'] ?? process.env['LOG_LEVEL'] ?? 'warn'
+  ).toLowerCase();
   if (raw === 'debug' || raw === 'info' || raw === 'warn' || raw === 'error' || raw === 'silent') {
     return raw;
   }
